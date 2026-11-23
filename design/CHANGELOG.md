@@ -34,6 +34,64 @@ propósito.
 Después: **cero pantallas tapadas**, encabezados entre 218 y 259 px. Verificado también
 arrancando con 400 px de scroll. Sin errores de consola y las 30 peticiones de red en 200.
 
+## 2026-11-23 — Resultado agrupado por área oficial y dos CTA de cierre
+
+Tarea «Ajustes 1 de Test vocacional» (ClickUp `1dfq9k63x46`). Tres de los cuatro puntos;
+el PDF descargable con formulario queda como tarea aparte porque toca HubSpot.
+
+**Las licenciaturas se agrupan por área oficial.** El reclamo era «salen mezcladas»: la
+pantalla listaba las cinco en orden de match con el área repetida como rótulo en cada
+tarjeta, tres veces seguidas. Ahora el área encabeza su grupo —con una regla y su enlace
+de explorar— y la tarjeta se queda con foto, nombre y enlace.
+
+El match se calcula **antes** y no se recalcula al agrupar: la lista ya viene ordenada de
+mayor a menor, así que dentro de cada área el orden sale solo. El área que contiene la
+carrera de mayor match encabeza la pantalla. Sólo salen áreas con carreras en el
+resultado. Una licenciatura de dos áreas se muestra en la principal y no se duplica.
+
+**Esto sustituye el corte por puntaje** de la entrada del 13 de noviembre. Aquel separaba
+«las que más se acercan» de «también se acercan» para no inventar un orden entre empates;
+la agrupación por área es ahora el principio organizador y el orden por match dentro de
+cada grupo lo pidió la tarea de forma explícita. Se fueron el field `carreras_resto`, la
+variante compacta `.tv-carrera--mini` y el rótulo `.tv-carrera-area`.
+
+**Datos: de 6 áreas a 8.** La tabla de la tarea trae las ocho oficiales del sitio;
+nosotros sólo habíamos cargado seis. Entran **Artes y Humanidades** y **Ejecutivas**, y
+**9 de las 47 licenciaturas cambian de área principal**: Biotecnología, Administración de
+Negocios, Engineering Management, Artes Visuales, Teatro y Actuación, Música
+Contemporánea, Historia, Ciencias Religiosas y Educación. Columna nueva
+`areas_oficiales` con la lista completa por licenciatura; `area_sitio` guarda la
+principal.
+
+La tabla escribe «Ingeniería y Ciencias» en singular. **Se respeta la del sitio**,
+«Ingenierías», porque es como se llama su página (`area-ingenierias-ciencias.html`) y el
+resultado enlaza ahí: nombrarla distinto al destino se nota.
+
+**Soft CTA por área.** Cada cabecera lleva «Explorar el área». De las ocho, sólo tres
+tienen página propia (Ciencias de la Salud, Ingenierías y Ciencias, Turismo); las otras
+cinco caen en la oferta académica, que es el destino más cercano que existe hoy.
+
+**Dos CTA de cierre en lugar de uno.** Son momentos distintos del embudo y dentro del
+mismo bloque competían: el primero invita a orientación vocacional —todavía no se
+decide— y el segundo es el paso práctico, agendar con admisiones. Copy literal de la
+tarea. Leonel se queda sólo en el primero: partido en dos no cabe de cuerpo entero en
+ambos, y es el bloque de la invitación el que lo pide.
+
+Clases nuevas: `.tv-area-cabecera`, `.tv-area-titulo`, `.tv-area-explorar`, `.tv-cierres`,
+`.tv-cierre--marca`. Fields nuevos: `resultado.explore_area_label`, `cierre.heading_2`,
+`cierre.body_2`, `cierre.cta_label_2`, `cierre.cta_link_2`.
+
+Verificado a 1440, 900 y 390: **cero fallos de contraste** en las 25 piezas de texto,
+flechas a 3.1 y 5.1, sin desbordamiento.
+
+**Queda abierto de esta misma tarea:** el PDF descargable con formulario y la propiedad
+nueva en HubSpot. Y dos cosas sin resolver: las áreas Artes y Humanidades y Ejecutivas no
+tienen foto propia (se usan provisionales, igual que hace el sitio) ni página, y el chip
+«También te late» del hero sigue en pie a la espera de qué quería decir el tachado de la
+captura anotada.
+
+Aprobado por la usuaria el 2026-11-23.
+
 ## 2026-11-13 — Las licenciaturas vuelven a ser tarjetas (con la jerarquía en su sitio)
 
 La fila a ancho completo no convenció y con razón: 1280 px con el nombre a la izquierda y

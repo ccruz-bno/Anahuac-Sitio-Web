@@ -22,8 +22,14 @@ Decisiones que NO hay que deshacer sin volver al spec:
 - **El nombre de la licenciatura manda.** Es la respuesta que el alumno fue a buscar.
   El área lo enmarca y el cierre comercial no le compite: los tres estaban al mismo
   cuerpo o peor. No volver a subir el área ni el cierre sin bajar la carrera.
-- **Las licenciaturas se agrupan por puntaje, nunca se numeran.** Dos reactivos por
-  carrera, puntaje de 0 a 8: los empates son la norma y un 01–05 inventaría orden.
+- **Las licenciaturas se agrupan por ÁREA OFICIAL del sitio**, no por puntaje y nunca
+  numeradas. El área encabeza su grupo; la tarjeta no repite el rótulo. El match se
+  calcula antes y no se recalcula al agrupar.
+- **Las áreas oficiales son ocho y son OTRAS que las ocho del test.** Las del test
+  (fase 1) no se sustituyen ni se les trasladan puntuaciones: sólo agrupan la pantalla de
+  resultados. `area_sitio` guarda la principal y `areas_oficiales` la lista completa.
+- **El cierre son DOS llamados**, no uno: orientación vocacional y cita con admisiones.
+  Son momentos distintos del embudo y dentro del mismo bloque competían.
 - **La licenciatura es TARJETA con la foto arriba, no fila con miniatura.** La fila a
   ancho completo deja un océano de blanco entre el nombre y el enlace y lee como tabla.
   **También en teléfono**: se probó pasarla a renglón ahí para ahorrar scroll y se

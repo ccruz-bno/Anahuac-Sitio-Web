@@ -327,6 +327,17 @@ grande, y el resto en una lista compacta bajo «También se acercan». Numerarla
 inventar precisión: con dos reactivos por carrera el puntaje va de 0 a 8 y los empates son
 la norma. Es la misma razón por la que no hay medidores.
 
+**Se agrupan por área oficial del sitio** (ClickUp «Ajustes 1», 2026-11-23). El área
+encabeza su grupo con su enlace de explorar; la tarjeta ya no repite el rótulo. El match
+se calcula antes y no se recalcula al agrupar: dentro de cada área el orden es de mayor a
+menor, y el área con la carrera de mayor match encabeza. Una licenciatura de dos áreas se
+muestra en la principal, sin duplicar. Esto **sustituye** el corte por puntaje descrito
+abajo, que separaba «las que más se acercan» de «también se acercan».
+
+Las áreas oficiales son **ocho**, no seis: entran Artes y Humanidades y Ejecutivas, y 9
+licenciaturas cambian de área. La tabla de la tarea escribe «Ingeniería y Ciencias» en
+singular; se respeta la del sitio, «Ingenierías», que es como se llama su página.
+
 **Son tarjetas, no filas.** Se probaron las dos y la fila a ancho completo dejaba ~700 px
 de blanco entre el nombre y el enlace: leía como tabla. La tarjeta pone la imagen al frente,
 que es lo que da ganas de abrir una licenciatura. **También en teléfono**: pasarla a renglón

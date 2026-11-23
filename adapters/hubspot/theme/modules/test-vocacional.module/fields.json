@@ -207,9 +207,9 @@
       },
       {
         "type": "text",
-        "name": "carreras_resto",
-        "label": "Encabezado del segundo grupo de licenciaturas",
-        "default": "También se acercan"
+        "name": "explore_area_label",
+        "label": "Enlace para explorar el área",
+        "default": "Explorar el área"
       },
       {
         "type": "text",
@@ -246,13 +246,13 @@
         "type": "text",
         "name": "body",
         "label": "Texto",
-        "default": "Un asesor puede ayudarte a entender qué se estudia en cada una, cómo es el plan y qué sigue si te decides."
+        "default": "Un orientador vocacional puede ayudarte a conocerte mejor, explorar tus intereses y tener más claridad para elegir tu carrera."
       },
       {
         "type": "text",
         "name": "cta_label",
         "label": "Botón principal",
-        "default": "Habla con un asesor"
+        "default": "Quiero recibir orientación"
       },
       {
         "type": "link",
@@ -262,6 +262,35 @@
           "url": {
             "type": "EXTERNAL",
             "href": "#contacto"
+          }
+        }
+      },
+      {
+        "type": "text",
+        "name": "heading_2",
+        "label": "Segundo CTA · título",
+        "default": "Conoce más sobre tu carrera"
+      },
+      {
+        "type": "text",
+        "name": "body_2",
+        "label": "Segundo CTA · texto",
+        "default": "Un asesor puede orientarte sobre lo que estudiarás, cómo es el plan de estudios y los pasos para iniciar tu proceso de admisión."
+      },
+      {
+        "type": "text",
+        "name": "cta_label_2",
+        "label": "Segundo CTA · botón",
+        "default": "Agendar una cita"
+      },
+      {
+        "type": "link",
+        "name": "cta_link_2",
+        "label": "Segundo CTA · destino",
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#agendar"
           }
         }
       },
