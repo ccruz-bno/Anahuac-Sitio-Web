@@ -22,6 +22,13 @@ Decisiones que NO hay que deshacer sin volver al spec:
 - **El nombre de la licenciatura manda.** Es la respuesta que el alumno fue a buscar.
   El área lo enmarca y el cierre comercial no le compite: los tres estaban al mismo
   cuerpo o peor. No volver a subir el área ni el cierre sin bajar la carrera.
+- **Las ejecutivas se filtran del catálogo ANTES de armar la fase 2.** La bandera es
+  `ejecutiva` en los datos. No se preguntan, no puntúan, no entran al ranking y no llevan
+  porcentaje: tienen requisitos de ingreso propios y compararlas con una afinidad
+  vocacional sería medir cosas distintas. Viven sólo para la sección informativa.
+- **El nombre de la licenciatura manda sobre el id.** Tres se renombraron para alinearlas
+  con el sitio (Administración Turística, Dirección Internacional de Hoteles, Tecnologías
+  de Información); los ids quedaron como estaban para no romper `tv_reactivos`.
 - **Las licenciaturas se agrupan por ÁREA OFICIAL del sitio**, no por puntaje y nunca
   numeradas. El área encabeza su grupo; la tarjeta no repite el rótulo. El match se
   calcula antes y no se recalcula al agrupar.

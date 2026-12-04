@@ -34,6 +34,78 @@ propósito.
 Después: **cero pantallas tapadas**, encabezados entre 218 y 259 px. Verificado también
 arrancando con 400 px de scroll. Sin errores de consola y las 30 peticiones de red en 200.
 
+## 2026-12-04 — Fuera las ejecutivas, «También va contigo» y el catálogo al día
+
+Tarea «Continuación Test vocacional» (ClickUp `1dfq9k64cw0`). Los ajustes de front; la
+integración con HubSpot —17 secciones, formulario antes de empezar y `PATCH` al CRM al
+terminar— queda como proyecto aparte.
+
+**Título del inicio**: «¿Y si la carrera que buscas no es la que tienes en mente?» pasa a
+«¡Conoce las carreras que conectan contigo!».
+
+**Las licenciaturas ejecutivas salen del cálculo.** Ciencias Religiosas, Administración de
+Negocios y Educación ya no se preguntan, no puntúan y no entran al ranking: el test baja
+de **47 a 44**. Tienen perfiles, modalidades y requisitos de ingreso propios —edad, estar
+trabajando—, así que ponerlas junto a una recomendación vocacional las compara con algo
+que no son. Bandera `ejecutiva` en los datos, no borrado: siguen existiendo para la
+sección informativa.
+
+**Sección nueva al final**: «Conoce otras modalidades de estudio en Anáhuac», después de
+los CTA. Panel sobre superficie apagada, nombres en lista, **sin porcentaje y sin foto**,
+para que no se pueda confundir con las tarjetas de arriba. Se agrega **Business & Wealth
+Management**, que la tarea lista y no teníamos. Ninguno de los cuatro tiene página en el
+sitio todavía, así que el CTA aparece sólo cuando la haya.
+
+**El resultado se parte en dos**: el área principal con sus carreras, y debajo «También va
+contigo…» con lo que cayó en otras áreas. No es un empate ni un segundo premio: es otra
+puerta, y presentarla aparte lo dice sin numerarla.
+
+**Se va el chip «También te late» del hero.** Mostraba la segunda área *del test*, que no
+es ninguna de las oficiales, y convivía mal con los grupos de abajo: dos vocabularios en
+una pantalla. Era el elemento tachado en la captura de «Ajustes 1»; esta tarea aclara qué
+iba en su lugar.
+
+**CTA 1 reescrito**: «¿Necesitas más orientación?» con el servicio de Orientación
+Vocacional (5 pruebas, 1 entrevista, 3 sesiones) y el botón «Descarga el folleto para
+adquirirlo». La nota «*Este servicio tiene costo» va pegada al texto que ofrece el
+servicio, no al pie de la página: quien lee la oferta tiene que leer el precio en el
+mismo sitio.
+
+### Datos: tres correcciones que venían de nuestro lado
+
+**Nuestros nombres estaban viejos, no los de la tarea.** Contrastado contra el sitio:
+
+| Teníamos | El sitio dice |
+|---|---|
+| Turismo Internacional | **Administración Turística** (ya tiene página) |
+| Dirección Hotelera | **Dirección Internacional de Hoteles** (77 menciones) |
+| …Tecnologías de la Información | …Tecnologías de Información |
+
+**Biotecnología vuelve a Ingenierías y Ciencias.** La tabla de «Ajustes 1» la mandó a
+Ciencias de la Salud y así se publicó el 2026-11-23; esta tarea la regresa. Es el **único**
+cambio de área en las 44: el resto del mapeo coincide con lo ya publicado. Queda anotado
+porque las dos tareas se contradicen y la segunda gana por ser posterior.
+
+**De 1 a 20 licenciaturas con enlace.** El equipo construyó ~21 páginas de licenciatura en
+las últimas semanas. «Conocer la licenciatura» deja de ser decorativo para casi la mitad
+del catálogo.
+
+Clases nuevas: `.tv-ejecutivas*`, `.tv-ejecutiva*`, `.tv-cierre-nota`. Se fue
+`.tv-otra-area*`. Fields nuevos: `resultado.second_area_heading`, `cierre.nota` y el grupo
+`ejecutivas`. Columna nueva `ejecutiva` en `tv_licenciaturas`.
+
+Verificado a 1440, 900 y 390: **cero fallos de contraste** en las 35 piezas de texto, sin
+desbordamiento.
+
+**Sin resolver, y conviene antes de seguir:** el ejemplo de la tarea muestra porcentajes de
+afinidad (96%, 93%…) y la sección de ejecutivas dice «no mostrar porcentajes **para estos
+programas**», lo que implica mostrarlos para el resto. Contradice la decisión de no poner
+medidores: con dos reactivos por carrera el puntaje va de 0 a 8 y un «96%» promete una
+precisión que el instrumento no tiene. También sigue abierta la ortografía del área, que ya
+va por tres versiones, y falta el Leonel recortado que la tarea menciona.
+
+Aprobado por la usuaria el 2026-12-04.
+
 ## 2026-11-23 — Resultado agrupado por área oficial y dos CTA de cierre
 
 Tarea «Ajustes 1 de Test vocacional» (ClickUp `1dfq9k63x46`). Tres de los cuatro puntos;

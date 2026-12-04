@@ -327,6 +327,16 @@ grande, y el resto en una lista compacta bajo «También se acercan». Numerarla
 inventar precisión: con dos reactivos por carrera el puntaje va de 0 a 8 y los empates son
 la norma. Es la misma razón por la que no hay medidores.
 
+**Las ejecutivas no entran al test** (desde el 2026-12-04, ClickUp «Continuación»):
+Ciencias Religiosas, Administración de Negocios, Educación y Business & Wealth Management
+no se preguntan, no puntúan y no entran al ranking. El test corre con **44**. Salen en una
+sección informativa al final, sin porcentaje y sin foto, para que no se confundan con una
+recomendación. Bandera `ejecutiva` en los datos; no se borran.
+
+**El resultado se parte en dos:** el área principal con sus carreras, y debajo «También va
+contigo…» con lo que cayó en otras áreas. El chip «También te late» del hero se fue: era la
+segunda área *del test*, no una oficial, y mezclaba dos vocabularios en una pantalla.
+
 **Se agrupan por área oficial del sitio** (ClickUp «Ajustes 1», 2026-11-23). El área
 encabeza su grupo con su enlace de explorar; la tarjeta ya no repite el rótulo. El match
 se calcula antes y no se recalcula al agrupar: dentro de cada área el orden es de mayor a

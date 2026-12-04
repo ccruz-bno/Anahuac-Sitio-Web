@@ -207,8 +207,10 @@
     // Mientras no se sabe la rama, se proyecta su largo típico: licenciaturas
     // por área × las áreas que pasan × 2 reactivos. Sin esto la primera pantalla
     // prometía «menos de un minuto» para un test de diez.
+    // Sin contar las ejecutivas, que no se preguntan.
     var proyeccionFase2 = Math.round(
-      (datos.fase2.licenciaturas.length / datos.fase1.areas.length) * reglas.areasQuePasan) * 2;
+      (datos.fase2.licenciaturas.filter(function (l) { return !l.ejecutiva; }).length
+        / datos.fase1.areas.length) * reglas.areasQuePasan) * 2;
 
     function imagen(ruta) { return ruta ? reglas.baseImagenes + ruta : ""; }
 
@@ -248,14 +250,20 @@
     function armarFase2() {
       var ids = {};
       estado.areas.forEach(function (fila) { ids[fila.area.id] = true; });
-      var elegidas = datos.fase2.licenciaturas.filter(function (lic) {
+      // Las ejecutivas quedan FUERA del calculo: no se preguntan, no puntuan y
+      // no entran al ranking. Tienen perfiles, modalidades y requisitos de
+      // ingreso propios, asi que ponerlas al lado de una recomendacion
+      // vocacional seria compararlas con algo que no son. Salen en su propia
+      // seccion informativa al final del resultado.
+      var catalogo = datos.fase2.licenciaturas.filter(function (lic) { return !lic.ejecutiva; });
+      var elegidas = catalogo.filter(function (lic) {
         return lic.areaTest && ids[lic.areaTest];
       });
       // Las que todavía no tienen área asignada entran si su área del sitio
       // coincide con alguna ganadora: así el demo corre con el mapa provisional.
       var areasSitio = {};
       estado.areas.forEach(function (fila) { areasSitio[fila.area.areaSitio] = true; });
-      datos.fase2.licenciaturas.forEach(function (lic) {
+      catalogo.forEach(function (lic) {
         if (!lic.areaTest && areasSitio[lic.areaSitio] && elegidas.indexOf(lic) === -1) elegidas.push(lic);
       });
 
@@ -649,25 +657,10 @@
       textoHero.appendChild(h2);
       textoHero.appendChild(crear("p", "tv-hero-sub", config.resultadoSub));
 
-      var segunda = estado.areas[1];
-      if (segunda) {
-        // La segunda area le costo al alumno una decision explicita en el
-        // desempate y aterrizaba como media linea de texto corrido. Ahora es
-        // una ficha con destino: que vea que tiene otra puerta abierta es uno
-        // de los objetivos de la pantalla, no una nota al pie.
-        var otra = crear("div", "tv-otra-area");
-        otra.appendChild(crear("p", "tv-otra-area-rotulo", config.resultadoSegunda));
-        var destinoSeg = areasPorId[segunda.area.areaSitio];
-        if (destinoSeg) {
-          var fichaSeg = crear("a", "tv-otra-area-ficha", segunda.area.nombre);
-          fichaSeg.href = destinoSeg.url;
-          fichaSeg.appendChild(crear("span", "tv-flecha"));
-          otra.appendChild(fichaSeg);
-        } else {
-          otra.appendChild(crear("p", "tv-otra-area-ficha", segunda.area.nombre));
-        }
-        textoHero.appendChild(otra);
-      }
+      /* El chip de "Tambien te late" se fue del hero. Mostraba la segunda
+         area DEL TEST, que no es ninguna de las oficiales, y convivia mal con
+         los grupos de abajo: dos vocabularios en una pantalla. La segunda
+         area ahora tiene su propia seccion, con la licenciatura que salio. */
       hero.appendChild(textoHero);
 
       if (principal && principal.area.imagen) {
@@ -753,13 +746,21 @@
         return cab;
       }
 
-      panel.appendChild(crear("h3", "tv-titulo-bloque", config.resultadoCarreras));
-      porArea.forEach(function (grupo) {
+      function pintarGrupo(grupo) {
         panel.appendChild(cabeceraArea(grupo));
         var rejilla = crear("ul", "tv-carreras");
         grupo.filas.forEach(function (f) { rejilla.appendChild(filaCarrera(f)); });
         panel.appendChild(rejilla);
-      });
+      }
+      /* El area principal y sus carreras van juntas. Lo que cae en otras areas
+         pasa a "Tambien va contigo": no es un empate ni un segundo premio, es
+         otra puerta abierta, y presentarla aparte lo dice sin numerarla. */
+      panel.appendChild(crear("h3", "tv-titulo-bloque", config.resultadoCarreras));
+      if (porArea.length) pintarGrupo(porArea[0]);
+      if (porArea.length > 1) {
+        panel.appendChild(crear("h3", "tv-titulo-bloque", config.segundaAreaTitulo));
+        porArea.slice(1).forEach(pintarGrupo);
+      }
 
       /* cierre: ahora son DOS llamados, no uno. Son momentos distintos del
          embudo y antes competian dentro del mismo bloque: el primero invita a
@@ -772,6 +773,9 @@
         var t = crear("div", "tv-cierre-texto");
         t.appendChild(crear("h3", null, titulo));
         t.appendChild(crear("p", null, texto));
+        // El servicio de orientacion tiene costo y hay que decirlo donde se
+        // ofrece, no en letras chicas al final de la pagina.
+        if (conLeonel && config.cierreNota) t.appendChild(crear("p", "tv-cierre-nota", config.cierreNota));
         var acc = crear("div", "tv-cierre-acciones");
         if (destino) {
           var cta = crear("a", "btn btn-orange", etiqueta);
@@ -803,6 +807,33 @@
       cierres.appendChild(bloqueCierre(config.cierreTitulo2, config.cierreTexto2,
                                        config.asesorBoton2, config.asesorUrl2, false));
       panel.appendChild(cierres);
+
+      /* Programas ejecutivos: seccion informativa, nunca recomendacion. No
+         puntuan, no entran al ranking y no llevan porcentaje. Tienen perfiles,
+         modalidades y requisitos de ingreso propios —edad, estar trabajando—,
+         asi que ponerlos al lado de una afinidad vocacional los compararia con
+         algo que no son. Van al final, despues de los CTA. */
+      var ejecutivas = datos.fase2.licenciaturas.filter(function (l) { return l.ejecutiva; });
+      if (ejecutivas.length) {
+        var bloqueEj = crear("section", "tv-ejecutivas");
+        bloqueEj.appendChild(crear("h3", "tv-ejecutivas-titulo", config.ejecutivasTitulo));
+        bloqueEj.appendChild(crear("p", "tv-ejecutivas-texto", config.ejecutivasTexto));
+        var listaEj = crear("ul", "tv-ejecutivas-lista");
+        ejecutivas.forEach(function (lic) {
+          var item = crear("li", "tv-ejecutiva");
+          item.appendChild(crear("h4", "tv-ejecutiva-nombre", lic.nombre));
+          // Ninguno tiene pagina todavia; el enlace aparece cuando la tenga.
+          if (lic.url) {
+            var enl = crear("a", "tv-ejecutiva-enlace", config.ejecutivasBoton);
+            enl.href = lic.url;
+            enl.appendChild(crear("span", "tv-flecha"));
+            item.appendChild(enl);
+          }
+          listaEj.appendChild(item);
+        });
+        bloqueEj.appendChild(listaEj);
+        panel.appendChild(bloqueEj);
+      }
 
       var pie = crear("div");
       var fila = crear("div", "tv-cierre-pie");

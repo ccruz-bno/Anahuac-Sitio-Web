@@ -4570,40 +4570,6 @@ button.tv-area-fila.is-elegida .tv-area-marca {
 .tv-hero-imagen { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; }
 .tv-hero-imagen img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.tv-otra-area {
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
-  margin: var(--space-8) 0 0;
-  padding-top: var(--space-7);
-  border-top: var(--border-width-thin) solid var(--border-hairline);
-}
-.tv-otra-area-rotulo {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--eyebrow-size);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-.tv-otra-area-ficha {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-7);
-  margin: 0;
-  padding: var(--space-4) var(--space-7);
-  border: var(--border-width-thin) solid var(--border-hairline-card);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-heading);
-  font-weight: var(--weight-semibold);
-  font-size: var(--heading-6-size);
-  color: var(--color-text);
-  transition: border-color var(--motion-duration-fast) var(--motion-ease);
-}
-.tv-otra-area-ficha .tv-flecha { color: var(--color-brand-primary); }
-a.tv-otra-area-ficha:hover { border-color: var(--color-brand-primary); }
-a.tv-otra-area-ficha:hover .tv-flecha { width: var(--space-10); }
 
 /* LAS LICENCIATURAS · lo que el alumno vino a buscar.
    Antes eran cinco miniaturas en rejilla con el nombre a escala de subtitulo:
@@ -4810,6 +4776,78 @@ a.tv-otra-area-ficha:hover .tv-flecha { width: var(--space-10); }
 }
 .tv-cierre p { margin: 0 0 var(--space-9); max-width: 38ch; font-family: var(--font-body); font-size: var(--heading-6-size); line-height: var(--lh-body); color: var(--color-text-invert); }
 .tv-cierre-acciones { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+/* La nota de costo va pegada al texto que ofrece el servicio, no al pie de la
+   pagina: quien lee la oferta tiene que leer el precio en el mismo sitio. */
+.tv-cierre-nota {
+  margin: calc(var(--space-9) * -1) 0 var(--space-9);
+  font-family: var(--font-body);
+  font-size: var(--size-13);
+  color: var(--color-text-invert);
+  opacity: 0.85;
+}
+
+/* OTRAS MODALIDADES. Los programas ejecutivos no son una recomendacion: no
+   puntuan, no llevan porcentaje y no pueden parecerse a las tarjetas de
+   arriba. Panel informativo sobre superficie apagada, nombres en lista. */
+.tv-ejecutivas {
+  margin: var(--space-11) 0 0;
+  padding: var(--space-10);
+  border-radius: var(--radius);
+  border: var(--border-width-thin) solid var(--border-hairline);
+  background: var(--surface-muted);
+}
+.tv-ejecutivas-titulo {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  font-size: var(--heading-4-size);
+  line-height: var(--lh-heading);
+  color: var(--color-text);
+}
+.tv-ejecutivas-texto {
+  margin: 0 0 var(--space-9);
+  max-width: 68ch;
+  font-family: var(--font-body);
+  font-size: var(--paragraph-size);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+.tv-ejecutivas-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28ch, 1fr));
+  gap: var(--space-5);
+}
+.tv-ejecutiva {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  border-top: var(--border-width-thin) solid var(--border-hairline);
+}
+.tv-ejecutiva-nombre {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  font-size: var(--heading-6-size);
+  line-height: var(--lh-heading);
+  color: var(--color-text);
+}
+.tv-ejecutiva-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-brand);
+  white-space: nowrap;
+}
+.tv-ejecutiva-enlace:hover .tv-flecha { width: var(--space-10); }
 .tv-cierre-imagen { justify-self: end; align-self: end; max-width: 11ch; }
 .tv-cierre-imagen img { display: block; width: 100%; height: auto; }
 .tv-cierre .btn { margin: 0; }

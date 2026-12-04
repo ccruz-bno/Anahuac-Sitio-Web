@@ -14,7 +14,7 @@
         "type": "text",
         "name": "heading",
         "label": "Título (H1)",
-        "default": "¿Y si la carrera que buscas no es la que tienes en mente?"
+        "default": "¡Conoce las carreras que conectan contigo!"
       },
       {
         "type": "richtext",
@@ -207,6 +207,12 @@
       },
       {
         "type": "text",
+        "name": "second_area_heading",
+        "label": "Encabezado de la segunda área",
+        "default": "También va contigo…"
+      },
+      {
+        "type": "text",
         "name": "explore_area_label",
         "label": "Enlace para explorar el área",
         "default": "Explorar el área"
@@ -240,19 +246,19 @@
         "type": "text",
         "name": "heading",
         "label": "Título",
-        "default": "¿Lo platicamos?"
+        "default": "¿Necesitas más orientación?"
       },
       {
         "type": "text",
         "name": "body",
         "label": "Texto",
-        "default": "Un orientador vocacional puede ayudarte a conocerte mejor, explorar tus intereses y tener más claridad para elegir tu carrera."
+        "default": "Si quieres conocer más sobre tus habilidades, aptitudes e intereses, contamos con un servicio de Orientación Vocacional que incluye 5 pruebas, 1 entrevista y 3 sesiones de aproximadamente 2 horas cada una, con acompañamiento personalizado."
       },
       {
         "type": "text",
         "name": "cta_label",
         "label": "Botón principal",
-        "default": "Quiero recibir orientación"
+        "default": "Descarga el folleto para adquirirlo"
       },
       {
         "type": "link",
@@ -264,6 +270,12 @@
             "href": "#contacto"
           }
         }
+      },
+      {
+        "type": "text",
+        "name": "nota",
+        "label": "Nota al pie del primer CTA",
+        "default": "*Este servicio tiene costo."
       },
       {
         "type": "text",
@@ -311,6 +323,31 @@
             "href": ""
           }
         }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "ejecutivas",
+    "label": "Otras modalidades (programas ejecutivos)",
+    "children": [
+      {
+        "type": "text",
+        "name": "heading",
+        "label": "Título",
+        "default": "Conoce otras modalidades de estudio en Anáhuac"
+      },
+      {
+        "type": "text",
+        "name": "body",
+        "label": "Texto",
+        "default": "Anáhuac cuenta con programas dirigidos a perfiles con necesidades y trayectorias específicas. Conoce sus modalidades y consulta los requisitos de admisión de cada programa."
+      },
+      {
+        "type": "text",
+        "name": "cta_label",
+        "label": "CTA de cada programa",
+        "default": "Ver requisitos"
       }
     ]
   },
